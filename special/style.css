@@ -1647,3 +1647,8 @@ body {
 .cert-pic{display:block;position:relative;z-index:3;pointer-events:auto;cursor:pointer;border-radius:12px;overflow:hidden}
 .cert-pic img{width:100%;height:auto;display:block}
 .cert-verify{position:relative;z-index:3;pointer-events:auto;cursor:pointer;display:inline-block;padding:10px 4px}
+
+/* Certificate pictures visibility fix 2026-12-14 */
+.cert-card,.cert-pic,.cert-pic img{opacity:1!important;visibility:visible!important}
+.cert-pic{background:#fff;min-height:140px}
+.cert-pic img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#fff}
