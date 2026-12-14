@@ -126,6 +126,9 @@
   }
 
   async function boot() {
+    // Certificate/internship deep links must be fully interactive:
+    // never cover them with the swarm takeover overlay.
+    if (location.hash === "#certificates" || location.hash === "#internships") return;
     if (!opts.auto) return;
     if (disabled()) return;
     if (prefersReducedMotion()) return;
