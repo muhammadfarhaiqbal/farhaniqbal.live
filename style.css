@@ -1630,3 +1630,16 @@ body {
     transform: none;
   }
 }
+
+/* Certificates */
+.cert-group-title { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -0.5px; margin: 44px 0 18px; }
+.certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cert-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 10px; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); transition: transform 0.35s ease, border-color 0.35s ease; }
+.cert-card:hover { transform: translateY(-5px); border-color: var(--border-bright); }
+.cert-tag { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 3px; color: var(--text-dim); }
+.cert-card h3 { font-size: 1.05rem; line-height: 1.35; flex: 1; }
+.cert-meta { color: var(--text-sub); font-size: 0.85rem; }
+.cert-verify { color: #fff; font-size: 0.9rem; font-weight: 700; text-decoration: none; }
+.cert-verify:hover { text-decoration: underline; }
+@media (max-width: 900px) { .certs-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .certs-grid { grid-template-columns: 1fr; } }

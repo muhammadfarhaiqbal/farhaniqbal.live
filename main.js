@@ -298,7 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ============================================================
      6. ARROW KEYS & SMOOTH CHAPTER JUMP
      ============================================================ */
-  const chapterIds = ['hero', 'manifesto', 'arsenal', 'creations', 'contact'];
+  const chapterIds = ['hero', 'manifesto', 'arsenal', 'creations', 'certificates', 'contact'];
   let currentChapterIdx = 0;
 
   window.addEventListener('keydown', (e) => {
