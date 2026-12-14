@@ -81,7 +81,12 @@
   // reduced motion (vestibular disorders). They get the real site immediately.
   // Override with ?swarm=1 when recording.
   function prefersReducedMotion() {
-    return false; // Always run the signature swarm takeover animation on /special/
+    if (forced()) return false;
+    try {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch (_) {
+      return false;
+    }
   }
 
   function markDone() {
@@ -101,25 +106,14 @@
     return new Promise(function (resolve, reject) {
       if (window[KEY]) return resolve(window[KEY]);
       var s = document.createElement("script");
-      var pathPrefix = location.pathname.includes("/special") ? "/special" : "";
-      s.src = pathPrefix + "/swarm/swarm.js";
+      s.src = "./swarm/swarm.js";
       s.async = false;
       s.onload = function () {
         if (window[KEY]) resolve(window[KEY]);
         else reject(new Error("swarm engine did not register"));
       };
       s.onerror = function () {
-        var s2 = document.createElement("script");
-        s2.src = "./swarm/swarm.js";
-        s2.async = false;
-        s2.onload = function () {
-          if (window[KEY]) resolve(window[KEY]);
-          else reject(new Error("swarm engine did not register"));
-        };
-        s2.onerror = function () {
-          reject(new Error("failed to load swarm engine"));
-        };
-        document.head.appendChild(s2);
+        reject(new Error("failed to load swarm engine"));
       };
       document.head.appendChild(s);
     });
